@@ -2,6 +2,7 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
     id 'net.neoforged.moddev' version '2.0.140'
 }
 
@@ -174,5 +175,36 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+// CurseForge 发布：token 仅从用户级 Gradle 属性或 CI 环境变量读取，不写入仓库。
+def cfToken = providers.gradleProperty("curseforge_api_key")
+        .orElse(providers.environmentVariable("CURSEFORGE_API_KEY"))
+
+publishMods {
+    // 默认干跑；仅在核对干跑结果后临时改为 false，上传完成立即恢复为 true。
+    dryRun = true
+    file = tasks.named('jar').flatMap { it.archiveFile }
+    version = providers.gradleProperty("mod_version")
+    displayName = "${mod_name}-${mod_version}"
+    changelog = """Ported GeoTetraArmor to Minecraft 1.21.1 on NeoForge.
+- Updated the build to NeoForge 21.1.267 with Tetra 7.0.0 (mutil 7.0.1) and GeckoLib 4.9.6.
+- Migrated item registration, modular model loading and Geo armor rendering to the 1.21.1 APIs.
+- Requires GeckoLib 4.9.6 or newer and synchronizes armor bone scaling with GeckoLib 4.9.6."""
+    type = ALPHA
+    modLoaders.add("neoforge")
+    maxRetries = 3
+
+    curseforge {
+        projectId = "1368880"
+        projectSlug = "geotetraarmor"
+        accessToken = cfToken
+        minecraftVersions.add("1.21.1")
+        client = true
+        server = true
+        javaVersions.add(JavaVersion.VERSION_21)
+        changelogType = "markdown"
+        requires("tetra", "mutil", "geckolib")
     }
 }
