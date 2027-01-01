@@ -43,6 +43,6 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="geckolib"
     type="required"
-    versionRange="[4.7,)"
+    versionRange="[4.9.6,)"
     ordering="AFTER"
     side="BOTH"

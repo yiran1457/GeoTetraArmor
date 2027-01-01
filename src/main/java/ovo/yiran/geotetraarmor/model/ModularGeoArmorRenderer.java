@@ -80,15 +80,18 @@ public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> 
         if (this.head != null) {
             ModelPart headPart = baseModel.head;
             RenderUtil.matchModelPartRot(headPart, this.head);
+            RenderUtil.matchModelPartScale(headPart, this.head);
             this.head.updatePosition(headPart.x, -headPart.y, headPart.z);
         }
 
         if (this.body != null) {
             ModelPart bodyPart = baseModel.body;
             RenderUtil.matchModelPartRot(bodyPart, this.body);
+            RenderUtil.matchModelPartScale(bodyPart, this.body);
             this.body.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
             if(this.belt != null) {
                 RenderUtil.matchModelPartRot(bodyPart, this.belt);
+                RenderUtil.matchModelPartScale(bodyPart, this.belt);
                 this.belt.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
             }
         }
@@ -96,21 +99,25 @@ public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> 
         if (this.rightArm != null) {
             ModelPart rightArmPart = baseModel.rightArm;
             RenderUtil.matchModelPartRot(rightArmPart, this.rightArm);
+            RenderUtil.matchModelPartScale(rightArmPart, this.rightArm);
             this.rightArm.updatePosition(rightArmPart.x + 5.0F, 2.0F - rightArmPart.y, rightArmPart.z);
         }
 
         if (this.leftArm != null) {
             ModelPart leftArmPart = baseModel.leftArm;
             RenderUtil.matchModelPartRot(leftArmPart, this.leftArm);
+            RenderUtil.matchModelPartScale(leftArmPart, this.leftArm);
             this.leftArm.updatePosition(leftArmPart.x - 5.0F, 2.0F - leftArmPart.y, leftArmPart.z);
         }
 
         if (this.rightLeg != null) {
             ModelPart rightLegPart = baseModel.rightLeg;
             RenderUtil.matchModelPartRot(rightLegPart, this.rightLeg);
+            RenderUtil.matchModelPartScale(rightLegPart, this.rightLeg);
             this.rightLeg.updatePosition(rightLegPart.x + 2.0F, 12.0F - rightLegPart.y, rightLegPart.z);
             if (this.rightBoot != null) {
                 RenderUtil.matchModelPartRot(rightLegPart, this.rightBoot);
+                RenderUtil.matchModelPartScale(rightLegPart, this.rightBoot);
                 this.rightBoot.updatePosition(rightLegPart.x + 2.0F, 12.0F - rightLegPart.y, rightLegPart.z);
             }
         }
@@ -118,9 +125,11 @@ public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> 
         if (this.leftLeg != null) {
             ModelPart leftLegPart = baseModel.leftLeg;
             RenderUtil.matchModelPartRot(leftLegPart, this.leftLeg);
+            RenderUtil.matchModelPartScale(leftLegPart, this.leftLeg);
             this.leftLeg.updatePosition(leftLegPart.x - 2.0F, 12.0F - leftLegPart.y, leftLegPart.z);
             if (this.leftBoot != null) {
                 RenderUtil.matchModelPartRot(leftLegPart, this.leftBoot);
+                RenderUtil.matchModelPartScale(leftLegPart, this.leftBoot);
                 this.leftBoot.updatePosition(leftLegPart.x - 2.0F, 12.0F - leftLegPart.y, leftLegPart.z);
             }
         }
