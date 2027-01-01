@@ -28,6 +28,7 @@ public class ModularChestItem extends ModularArmorItem {
         IModularItem.putModuleInSlot(itemStack, "chest/left", "armor/chest/left/vanilla", "vanilla_chest_left/iron" );
         IModularItem.putModuleInSlot(itemStack, "chest/right", "armor/chest/right/vanilla", "vanilla_chest_right/iron" );
         IModularItem.putModuleInSlot(itemStack, "chest/base", "armor/chest/base/vanilla", "vanilla_chest_base/iron" );
+        assemble(itemStack, null, 0);
         return itemStack;
     }
 

@@ -27,6 +27,7 @@ public class ModularFeetItem extends ModularArmorItem {
         ItemStack itemStack = new ItemStack(this);
         IModularItem.putModuleInSlot(itemStack, "feet/left", "armor/feet/left/vanilla", "vanilla_feet_left/iron");
         IModularItem.putModuleInSlot(itemStack, "feet/right", "armor/feet/right/vanilla", "vanilla_feet_right/iron");
+        assemble(itemStack, null, 0);
         return itemStack;
     }
 

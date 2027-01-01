@@ -1,18 +1,18 @@
 package ovo.yiran.geotetraarmor;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class Config {
-    public static final ForgeConfigSpec SPEC;
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec.ConfigValue<Integer> HeadHoneBase;
-    public static final ForgeConfigSpec.ConfigValue<Integer> HeadHoneMultiplier;
-    public static final ForgeConfigSpec.ConfigValue<Integer> ChestHoneBase;
-    public static final ForgeConfigSpec.ConfigValue<Integer> ChestHoneMultiplier;
-    public static final ForgeConfigSpec.ConfigValue<Integer> LegsHoneBase;
-    public static final ForgeConfigSpec.ConfigValue<Integer> LegsHoneMultiplier;
-    public static final ForgeConfigSpec.ConfigValue<Integer> FeetHoneBase;
-    public static final ForgeConfigSpec.ConfigValue<Integer> FeetHoneMultiplier;
+    public static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec.ConfigValue<Integer> HeadHoneBase;
+    public static final ModConfigSpec.ConfigValue<Integer> HeadHoneMultiplier;
+    public static final ModConfigSpec.ConfigValue<Integer> ChestHoneBase;
+    public static final ModConfigSpec.ConfigValue<Integer> ChestHoneMultiplier;
+    public static final ModConfigSpec.ConfigValue<Integer> LegsHoneBase;
+    public static final ModConfigSpec.ConfigValue<Integer> LegsHoneMultiplier;
+    public static final ModConfigSpec.ConfigValue<Integer> FeetHoneBase;
+    public static final ModConfigSpec.ConfigValue<Integer> FeetHoneMultiplier;
 
     static {
         BUILDER.push("HoningConfig");

@@ -3,14 +3,14 @@ package ovo.yiran.geotetraarmor.effects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import ovo.yiran.geotetraarmor.ArmorEffectUtil;
 import ovo.yiran.geotetraarmor.GeoTetraArmor;
 import se.mickelus.tetra.effect.ItemEffect;
 
-@Mod.EventBusSubscriber(modid = GeoTetraArmor.MODID)
+@EventBusSubscriber(modid = GeoTetraArmor.MODID)
 public class FlyEffect {
     public static final ItemEffect FLY = ItemEffect.get("gta:fly");
 

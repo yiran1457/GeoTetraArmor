@@ -4,12 +4,12 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.EquipmentSlot;
 import ovo.yiran.geotetraarmor.items.ModularArmorItem;
-import se.mickelus.tetra.module.data.ModuleModel;
+import se.mickelus.tetra.module.model.AbstractTextureModelData;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.core.object.Color;
+import software.bernie.geckolib.util.Color;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
-import software.bernie.geckolib.util.RenderUtils;
+import software.bernie.geckolib.util.RenderUtil;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -17,9 +17,9 @@ import java.util.Objects;
 public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> {
     public Color color;
     protected GeoBone belt = null;
-    public ModularGeoArmorRenderer(ModuleModel moduleModel) {
+    public ModularGeoArmorRenderer(AbstractTextureModelData moduleModel) {
         super(new ModularArmorModel<>(moduleModel));
-        color = new Color((moduleModel.tint & 0x00FFFFFF) | 0xFF000000);
+        color = new Color((moduleModel.getTint().getRaw() & 0x00FFFFFF) | 0xFF000000);
     }
 
     @Override
@@ -35,14 +35,14 @@ public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> 
     protected void grabRelevantBones(BakedGeoModel bakedModel) {
         if (this.lastModel != bakedModel) {
             this.lastModel = bakedModel;
-            this.head = this.getHeadBone();
-            this.body = this.getBodyBone();
-            this.rightArm = this.getRightArmBone();
-            this.leftArm = this.getLeftArmBone();
-            this.rightLeg = this.getRightLegBone();
-            this.leftLeg = this.getLeftLegBone();
-            this.rightBoot = this.getRightBootBone();
-            this.leftBoot = this.getLeftBootBone();
+            this.head = this.getHeadBone(model);
+            this.body = this.getBodyBone(model);
+            this.rightArm = this.getRightArmBone(model);
+            this.leftArm = this.getLeftArmBone(model);
+            this.rightLeg = this.getRightLegBone(model);
+            this.leftLeg = this.getLeftLegBone(model);
+            this.rightBoot = this.getRightBootBone(model);
+            this.leftBoot = this.getLeftBootBone(model);
             this.belt = this.getBeltBone();
         }
     }
@@ -79,48 +79,48 @@ public class ModularGeoArmorRenderer extends GeoArmorRenderer<ModularArmorItem> 
     protected void applyBaseTransformations(HumanoidModel<?> baseModel) {
         if (this.head != null) {
             ModelPart headPart = baseModel.head;
-            RenderUtils.matchModelPartRot(headPart, this.head);
+            RenderUtil.matchModelPartRot(headPart, this.head);
             this.head.updatePosition(headPart.x, -headPart.y, headPart.z);
         }
 
         if (this.body != null) {
             ModelPart bodyPart = baseModel.body;
-            RenderUtils.matchModelPartRot(bodyPart, this.body);
+            RenderUtil.matchModelPartRot(bodyPart, this.body);
             this.body.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
             if(this.belt != null) {
-                RenderUtils.matchModelPartRot(bodyPart, this.belt);
+                RenderUtil.matchModelPartRot(bodyPart, this.belt);
                 this.belt.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
             }
         }
 
         if (this.rightArm != null) {
             ModelPart rightArmPart = baseModel.rightArm;
-            RenderUtils.matchModelPartRot(rightArmPart, this.rightArm);
+            RenderUtil.matchModelPartRot(rightArmPart, this.rightArm);
             this.rightArm.updatePosition(rightArmPart.x + 5.0F, 2.0F - rightArmPart.y, rightArmPart.z);
         }
 
         if (this.leftArm != null) {
             ModelPart leftArmPart = baseModel.leftArm;
-            RenderUtils.matchModelPartRot(leftArmPart, this.leftArm);
+            RenderUtil.matchModelPartRot(leftArmPart, this.leftArm);
             this.leftArm.updatePosition(leftArmPart.x - 5.0F, 2.0F - leftArmPart.y, leftArmPart.z);
         }
 
         if (this.rightLeg != null) {
             ModelPart rightLegPart = baseModel.rightLeg;
-            RenderUtils.matchModelPartRot(rightLegPart, this.rightLeg);
+            RenderUtil.matchModelPartRot(rightLegPart, this.rightLeg);
             this.rightLeg.updatePosition(rightLegPart.x + 2.0F, 12.0F - rightLegPart.y, rightLegPart.z);
             if (this.rightBoot != null) {
-                RenderUtils.matchModelPartRot(rightLegPart, this.rightBoot);
+                RenderUtil.matchModelPartRot(rightLegPart, this.rightBoot);
                 this.rightBoot.updatePosition(rightLegPart.x + 2.0F, 12.0F - rightLegPart.y, rightLegPart.z);
             }
         }
 
         if (this.leftLeg != null) {
             ModelPart leftLegPart = baseModel.leftLeg;
-            RenderUtils.matchModelPartRot(leftLegPart, this.leftLeg);
+            RenderUtil.matchModelPartRot(leftLegPart, this.leftLeg);
             this.leftLeg.updatePosition(leftLegPart.x - 2.0F, 12.0F - leftLegPart.y, leftLegPart.z);
             if (this.leftBoot != null) {
-                RenderUtils.matchModelPartRot(leftLegPart, this.leftBoot);
+                RenderUtil.matchModelPartRot(leftLegPart, this.leftBoot);
                 this.leftBoot.updatePosition(leftLegPart.x - 2.0F, 12.0F - leftLegPart.y, leftLegPart.z);
             }
         }

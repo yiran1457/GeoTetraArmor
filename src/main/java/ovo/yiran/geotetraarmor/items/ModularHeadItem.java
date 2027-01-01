@@ -26,6 +26,7 @@ public class ModularHeadItem extends ModularArmorItem {
     public ItemStack getDefaultInstance() {
         ItemStack itemStack = new ItemStack(this);
         IModularItem.putModuleInSlot(itemStack, "head/base", "armor/head/base/vanilla", "vanilla_head_base/iron");
+        assemble(itemStack, null, 0);
         return itemStack;
     }
 

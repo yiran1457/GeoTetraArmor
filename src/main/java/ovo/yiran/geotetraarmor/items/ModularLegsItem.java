@@ -29,6 +29,7 @@ public class ModularLegsItem extends ModularArmorItem {
         IModularItem.putModuleInSlot(itemStack, "legs/belt", "armor/legs/belt/vanilla", "vanilla_legs_belt/iron");
         IModularItem.putModuleInSlot(itemStack, "legs/left", "armor/legs/left/vanilla", "vanilla_legs_left/iron");
         IModularItem.putModuleInSlot(itemStack, "legs/right", "armor/legs/right/vanilla", "vanilla_legs_right/iron");
+        assemble(itemStack, null, 0);
         return itemStack;
     }
 
